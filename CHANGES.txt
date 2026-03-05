@@ -1,4 +1,8 @@
-0.6.0: + --include flag; refactor to pipe-based filtering
+0.7.0: + --exclude flag
+1. + --exclude PATTERN [PATTERN ...]
+2. ~ is_excluded(): Add user-supplied exclusion loop.
+
+0.6.0: --include flag; refactor to pipe-based filtering
 1. + --include PATTERN [PATTERN ...]
 2. ~ main(): Refactor from find -exec to find | while read
 3. + is_included()
