@@ -1,3 +1,11 @@
+0.5.0: Add default binary file exclusions.
+1. Exclude images: *.png, *.jpg, *.jpeg, *.gif, *.webp, *.ico
+2. Exclude documents: *.pdf
+3. Exclude archives: *.zip, *.tar, *.gz, *.tgz, *.bz2
+4. Exclude packages: *.gem, *.jar, *.exe
+5. Exclude compiled: *.o, *.so, *.dylib, *.a
+6. Exclude databases: *.sqlite3, *.db
+
 0.4.0: Be able to specify a directory and extension.
 1. + usage()
 2. + main()

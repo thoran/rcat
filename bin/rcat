@@ -2,7 +2,7 @@
 # rcat
 
 # 20260305
-# 0.4.0
+# 0.5.0
 
 usage() {
   echo "rcat - Recursively cat files with headers."
@@ -38,6 +38,27 @@ main() {
   find "$directory" -type f \
     -not -name '.DS_Store' \
     -not -path '*/.git/*' \
+    -not -name '*.png' \
+    -not -name '*.jpg' \
+    -not -name '*.jpeg' \
+    -not -name '*.gif' \
+    -not -name '*.webp' \
+    -not -name '*.ico' \
+    -not -name '*.pdf' \
+    -not -name '*.zip' \
+    -not -name '*.tar' \
+    -not -name '*.gz' \
+    -not -name '*.tgz' \
+    -not -name '*.bz2' \
+    -not -name '*.gem' \
+    -not -name '*.jar' \
+    -not -name '*.exe' \
+    -not -name '*.o' \
+    -not -name '*.so' \
+    -not -name '*.dylib' \
+    -not -name '*.a' \
+    -not -name '*.sqlite3' \
+    -not -name '*.db' \
     $name_filter \
     -exec sh -c 'echo "=== $1 ==="; cat "$1"; echo' _ {} \;
 }
