@@ -1,3 +1,12 @@
+0.10.0: More default text file and directory exclusions.
+1. Exclude binary: *.svg, *.xz, *.7z, *.dmg, *.pkg, fonts, media
+2. Exclude text: *.lock, *.min.js, *.min.css, *.map, *.log
+3. Exclude text: .gitignore, .gitattributes, .gitmodules, .editorconfig
+4. Exclude text: yarn.lock, package-lock.json, Gemfile.lock
+5. Exclude directories: node_modules, vendor, .bundle, __pycache__
+6. Exclude directories: .venv, venv, dist, build, .cache, tmp
+7. Exclude directories: coverage, .next, .nuxt
+
 0.9.0: Unify pattern format.
 1. ~ Drop bare extension shorthand (rb); require glob form (*.rb)
 2. /positional_ext/positional_pattern/

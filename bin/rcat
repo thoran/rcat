@@ -2,7 +2,7 @@
 # rcat
 
 # 20260305
-# 0.9.0
+# 0.10.0
 
 usage() {
   echo "rcat - Recursively cat files with headers."
@@ -89,18 +89,43 @@ is_included() {
 }
 
 is_excluded() {
+  # Binary files
   case "$(basename "$1")" in
     .DS_Store) return 0 ;;
-    *.png|*.jpg|*.jpeg|*.gif|*.webp|*.ico) return 0 ;;
+    *.png|*.jpg|*.jpeg|*.gif|*.webp|*.ico|*.svg) return 0 ;;
     *.pdf) return 0 ;;
-    *.zip|*.tar|*.gz|*.tgz|*.bz2) return 0 ;;
-    *.gem|*.jar|*.exe) return 0 ;;
+    *.zip|*.tar|*.gz|*.tgz|*.bz2|*.xz|*.7z) return 0 ;;
+    *.gem|*.jar|*.exe|*.dmg|*.pkg) return 0 ;;
     *.o|*.so|*.dylib|*.a) return 0 ;;
     *.sqlite3|*.db) return 0 ;;
+    *.woff|*.woff2|*.ttf|*.eot) return 0 ;;
+    *.mp3|*.mp4|*.m4a|*.m4v|*.wav|*.flac) return 0 ;;
   esac
+  # Text files typically excluded
+  case "$(basename "$1")" in
+    *.lock) return 0 ;;
+    *.min.js|*.min.css) return 0 ;;
+    *.map) return 0 ;;
+    *.log) return 0 ;;
+    .gitignore|.gitattributes|.gitmodules) return 0 ;;
+    .editorconfig|.eslintcache) return 0 ;;
+    yarn.lock|package-lock.json|Gemfile.lock) return 0 ;;
+  esac
+  # Directories
   case "$1" in
     */.git/*) return 0 ;;
+    */node_modules/*) return 0 ;;
+    */vendor/*) return 0 ;;
+    */.bundle/*) return 0 ;;
+    */__pycache__/*) return 0 ;;
+    */.venv/*|*/venv/*) return 0 ;;
+    */dist/*|*/build/*) return 0 ;;
+    */.cache/*) return 0 ;;
+    */tmp/*) return 0 ;;
+    */coverage/*) return 0 ;;
+    */.next/*|*/.nuxt/*) return 0 ;;
   esac
+  # User-supplied exclusions
   i=0
   while [ "$i" -lt "$exclude_count" ]; do
     eval "pattern=\$exclude_${i}"
