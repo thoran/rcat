@@ -2,6 +2,6 @@
 # rcat
 
 # 20260104
-# 0.1.0
+# 0.2.0
 
-find . -type f -name "*.rb" -exec sh -c 'echo "=== $1 ==="; cat "$1"; echo' _ {} \;
+find . -type f -exec sh -c 'echo "=== $1 ==="; cat "$1"; echo' _ {} \;
