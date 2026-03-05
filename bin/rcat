@@ -1,10 +1,45 @@
 #!/bin/sh
 # rcat
 
-# 20260104
-# 0.3.0
+# 20260305
+# 0.4.0
 
-find . -type f \
-  -not -name '.DS_Store' \
-  -not -path '*/.git/*' \
-  -exec sh -c 'echo "=== $1 ==="; cat "$1"; echo' _ {} \;
+usage() {
+  echo "rcat - Recursively cat files with headers."
+  echo
+  echo "Usage: rcat [directory] [extension]"
+  echo
+  echo "Arguments:"
+  echo "  directory   Directory to search (default: .)"
+  echo "  extension   File extension filter, without dot (e.g. rb, sh)"
+  echo
+  echo "Examples:"
+  echo "  rcat"
+  echo "  rcat lib"
+  echo "  rcat lib rb"
+  echo "  rcat . sh"
+}
+
+main() {
+  if [ "$1" = "-h" ] || [ "$1" = "--help" ]; then
+    usage
+    exit
+  fi
+
+  directory="${1:-.}"
+  extension="$2"
+
+  if [ -n "$extension" ]; then
+    name_filter="-name *.${extension}"
+  else
+    name_filter=""
+  fi
+
+  find "$directory" -type f \
+    -not -name '.DS_Store' \
+    -not -path '*/.git/*' \
+    $name_filter \
+    -exec sh -c 'echo "=== $1 ==="; cat "$1"; echo' _ {} \;
+}
+
+main "$@"

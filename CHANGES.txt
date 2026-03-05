@@ -1,0 +1,19 @@
+0.4.0: Be able to specify a directory and extension.
+1. + usage()
+2. + main()
+3. + -h, --help
+4. + directory argument (default: .)
+5. + extension argument
+6. + CHANGES.txt
+
+0.3.0: Exclude .DS_Store and .git
+1. + find: -not -name '.DS_Store'
+2. + find: -not -path '*/.git/*'
+
+0.2.0: Drop *.rb file extension filter.
+1. - find: -name "*.rb"
+
+0.1.0: Generalise directory from lib to $PWD.
+1. ~ find: /lib/\./
+
+0.0.0: Find and cat .rb files in lib/ with headers.
