@@ -2,18 +2,18 @@
 # rcat
 
 # 20260305
-# 0.8.0
+# 0.9.0
 
 usage() {
   echo "rcat - Recursively cat files with headers."
   echo
-  echo "Usage: rcat [directory] [extension]"
+  echo "Usage: rcat [directory] [PATTERN]"
   echo "       rcat [directory] --include PATTERN [PATTERN ...]"
   echo "       rcat [directory] --exclude PATTERN [PATTERN ...]"
   echo
   echo "Arguments:"
   echo "  directory   Directory to search (default: .)"
-  echo "  extension   File extension filter, without dot (e.g. rb, sh)"
+  echo "  PATTERN     Include only files matching pattern (e.g. '*.rb')"
   echo
   echo "Options:"
   echo "  --include PATTERN [PATTERN ...]  Include only files matching patterns (e.g. '*.rb' '*.gemspec')"
@@ -23,7 +23,7 @@ usage() {
   echo "Examples:"
   echo "  rcat"
   echo "  rcat lib"
-  echo "  rcat lib rb"
+  echo "  rcat lib '*.rb'"
   echo "  rcat lib --include '*.rb' '*.gemspec'"
   echo "  rcat . --exclude '*.log' '*.lock'"
 }
@@ -32,7 +32,7 @@ parse_args() {
   directory="."
   include_count=0
   exclude_count=0
-  positional_ext=""
+  positional_pattern=""
 
   while [ $# -gt 0 ]; do
     case "$1" in
@@ -60,15 +60,15 @@ parse_args() {
         if [ "$directory" = "." ] && [ -d "$1" ]; then
           directory="$1"
         else
-          positional_ext="$1"
+          positional_pattern="$1"
         fi
         shift
         ;;
     esac
   done
 
-  if [ -n "$positional_ext" ] && [ "$include_count" -eq 0 ]; then
-    include_0="*.${positional_ext}"
+  if [ -n "$positional_pattern" ] && [ "$include_count" -eq 0 ]; then
+    include_0="$positional_pattern"
     include_count=1
   fi
 }

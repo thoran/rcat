@@ -1,3 +1,7 @@
+0.9.0: Unify pattern format.
+1. ~ Drop bare extension shorthand (rb); require glob form (*.rb)
+2. /positional_ext/positional_pattern/
+
 0.8.0: Sort output.
 1. + sort to pipeline: find | sort | while read
 
