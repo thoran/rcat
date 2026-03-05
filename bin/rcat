@@ -2,6 +2,9 @@
 # rcat
 
 # 20260104
-# 0.2.0
+# 0.3.0
 
-find . -type f -exec sh -c 'echo "=== $1 ==="; cat "$1"; echo' _ {} \;
+find . -type f \
+  -not -name '.DS_Store' \
+  -not -path '*/.git/*' \
+  -exec sh -c 'echo "=== $1 ==="; cat "$1"; echo' _ {} \;
