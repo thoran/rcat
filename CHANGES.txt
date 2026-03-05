@@ -1,3 +1,11 @@
+0.6.0: + --include flag; refactor to pipe-based filtering
+1. + --include PATTERN [PATTERN ...]
+2. ~ main(): Refactor from find -exec to find | while read
+3. + is_included()
+4. + is_excluded()
+5. + cat_file()
+6. + parse_args()
+
 0.5.0: Add default binary file exclusions.
 1. Exclude images: *.png, *.jpg, *.jpeg, *.gif, *.webp, *.ico
 2. Exclude documents: *.pdf

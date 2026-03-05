@@ -2,65 +2,109 @@
 # rcat
 
 # 20260305
-# 0.5.0
+# 0.6.0
 
 usage() {
   echo "rcat - Recursively cat files with headers."
   echo
   echo "Usage: rcat [directory] [extension]"
+  echo "       rcat [directory] --include PATTERN [PATTERN ...]"
   echo
   echo "Arguments:"
   echo "  directory   Directory to search (default: .)"
   echo "  extension   File extension filter, without dot (e.g. rb, sh)"
   echo
+  echo "Options:"
+  echo "  --include PATTERN [PATTERN ...]  Include only files matching patterns (e.g. '*.rb' '*.gemspec')"
+  echo "  -h, --help                       Show this help"
+  echo
   echo "Examples:"
   echo "  rcat"
   echo "  rcat lib"
   echo "  rcat lib rb"
-  echo "  rcat . sh"
+  echo "  rcat lib --include '*.rb' '*.gemspec'"
+}
+
+parse_args() {
+  directory="."
+  include_count=0
+  positional_ext=""
+
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      -h|--help)
+        usage
+        exit
+        ;;
+      --include)
+        shift
+        while [ $# -gt 0 ] && [ "${1#-}" = "$1" ]; do
+          eval "include_${include_count}=\"$1\""
+          include_count=$((include_count + 1))
+          shift
+        done
+        ;;
+      *)
+        if [ "$directory" = "." ] && [ -d "$1" ]; then
+          directory="$1"
+        else
+          positional_ext="$1"
+        fi
+        shift
+        ;;
+    esac
+  done
+
+  if [ -n "$positional_ext" ] && [ "$include_count" -eq 0 ]; then
+    include_0="*.${positional_ext}"
+    include_count=1
+  fi
+}
+
+is_included() {
+  if [ "$include_count" -eq 0 ]; then
+    return 0
+  fi
+  i=0
+  while [ "$i" -lt "$include_count" ]; do
+    eval "pattern=\$include_${i}"
+    case "$(basename "$1")" in
+      $pattern) return 0 ;;
+    esac
+    i=$((i + 1))
+  done
+  return 1
+}
+
+is_excluded() {
+  case "$(basename "$1")" in
+    .DS_Store) return 0 ;;
+    *.png|*.jpg|*.jpeg|*.gif|*.webp|*.ico) return 0 ;;
+    *.pdf) return 0 ;;
+    *.zip|*.tar|*.gz|*.tgz|*.bz2) return 0 ;;
+    *.gem|*.jar|*.exe) return 0 ;;
+    *.o|*.so|*.dylib|*.a) return 0 ;;
+    *.sqlite3|*.db) return 0 ;;
+  esac
+  case "$1" in
+    */.git/*) return 0 ;;
+  esac
+  return 1
+}
+
+cat_file() {
+  echo "=== $1 ==="
+  cat "$1"
+  echo
 }
 
 main() {
-  if [ "$1" = "-h" ] || [ "$1" = "--help" ]; then
-    usage
-    exit
-  fi
-
-  directory="${1:-.}"
-  extension="$2"
-
-  if [ -n "$extension" ]; then
-    name_filter="-name *.${extension}"
-  else
-    name_filter=""
-  fi
-
-  find "$directory" -type f \
-    -not -name '.DS_Store' \
-    -not -path '*/.git/*' \
-    -not -name '*.png' \
-    -not -name '*.jpg' \
-    -not -name '*.jpeg' \
-    -not -name '*.gif' \
-    -not -name '*.webp' \
-    -not -name '*.ico' \
-    -not -name '*.pdf' \
-    -not -name '*.zip' \
-    -not -name '*.tar' \
-    -not -name '*.gz' \
-    -not -name '*.tgz' \
-    -not -name '*.bz2' \
-    -not -name '*.gem' \
-    -not -name '*.jar' \
-    -not -name '*.exe' \
-    -not -name '*.o' \
-    -not -name '*.so' \
-    -not -name '*.dylib' \
-    -not -name '*.a' \
-    -not -name '*.sqlite3' \
-    -not -name '*.db' \
-    $name_filter \
-    -exec sh -c 'echo "=== $1 ==="; cat "$1"; echo' _ {} \;
+  parse_args "$@"
+  find "$directory" -type f | while read -r file; do
+    is_excluded "$file" && continue
+    is_included "$file" || continue
+    cat_file "$file"
+  done
 }
 
 main "$@"
