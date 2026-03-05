@@ -2,7 +2,7 @@
 # rcat
 
 # 20260305
-# 0.7.0
+# 0.8.0
 
 usage() {
   echo "rcat - Recursively cat files with headers."
@@ -120,7 +120,7 @@ cat_file() {
 
 main() {
   parse_args "$@"
-  find "$directory" -type f | while read -r file; do
+  find "$directory" -type f | sort | while read -r file; do
     is_excluded "$file" && continue
     is_included "$file" || continue
     cat_file "$file"

@@ -1,3 +1,6 @@
+0.8.0: Sort output.
+1. + sort to pipeline: find | sort | while read
+
 0.7.0: + --exclude flag
 1. + --exclude PATTERN [PATTERN ...]
 2. ~ is_excluded(): Add user-supplied exclusion loop.
